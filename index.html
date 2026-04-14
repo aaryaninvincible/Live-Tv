@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stream Hub - Live TV</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <p class="eyebrow">Live TV</p>
+        <h1>Stream Hub</h1>
+      </div>
+      <div class="controls">
+        <select id="source-select" aria-label="Playlist source"></select>
+        <button id="load-source-btn" type="button">Load Playlist</button>
+      </div>
+      <div class="controls">
+        <input id="custom-url" type="text" placeholder="Paste M3U/M3U8 or direct stream URL" />
+        <button id="add-custom-btn" type="button">Add</button>
+      </div>
+      <div class="controls controls--secondary">
+        <span id="proxy-status" class="pill">Proxy: offline</span>
+        <button id="start-proxy-btn" type="button">Server Help</button>
+        <button id="copy-proxy-btn" type="button">Copy Commands</button>
+      </div>
+      <div id="proxy-help" class="proxy-help">
+        <p><strong>To run the server:</strong></p>
+        <div class="proxy-commands">
+          <code>npm install</code>
+          <code>npm start</code>
+        </div>
+        <p>The server enables playlist loading without CORS errors. Keep "Use proxy" enabled.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="sidebar__header">
+          <h2>Channels</h2>
+          <input id="search" type="text" placeholder="Search channels..." />
+          <select id="category-filter" aria-label="Channel category">
+            <option value="">All categories</option>
+          </select>
+          <label class="toggle">
+            <input id="favorites-only" type="checkbox" />
+            Favorites only
+          </label>
+          <button id="export-favorites" type="button">Export Favorites</button>
+        </div>
+        <div class="category-panel">
+          <h3>Categories</h3>
+          <ul id="category-list" class="category-list"></ul>
+        </div>
+        <ul id="channel-list" class="channel-list"></ul>
+      </aside>
+
+      <section class="player">
+        <div class="player__frame">
+          <video id="video" controls playsinline></video>
+          <div id="tv-noise" class="tv-noise">
+            <div class="scanlines"></div>
+            <div class="noise"></div>
+            <div class="no-signal">No Signal</div>
+          </div>
+        </div>
+        <div class="now-playing">
+          <span class="label">Now playing</span>
+          <span id="now-title">Select a channel to start</span>
+        </div>
+        <div class="remote">
+          <button id="btn-prev" type="button">Channel -</button>
+          <button id="btn-play" type="button">Play/Pause</button>
+          <button id="btn-next" type="button">Channel +</button>
+          <button id="btn-stop" type="button">Stop</button>
+          <button id="btn-mute" type="button">Mute</button>
+          <button id="btn-vol-down" type="button">Vol -</button>
+          <button id="btn-vol-up" type="button">Vol +</button>
+          <button id="btn-fullscreen" type="button">Fullscreen</button>
+        </div>
+        <div class="tray">
+          <div>
+            <h3>Favorites</h3>
+            <div id="favorites" class="chip-row"></div>
+          </div>
+          <div>
+            <h3>Recently played</h3>
+            <div id="recent" class="chip-row"></div>
+          </div>
+        </div>
+        <div class="player-metrics">
+          <span id="stream-status" class="metric">Status: idle</span>
+          <span id="stream-bitrate" class="metric">Bitrate: --</span>
+        </div>
+        <div id="error-log" class="error-log"></div>
+        <p id="status" class="status">Select a playlist and click Load to start watching.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script src="script.js"></script>
+</body>
+</html>
